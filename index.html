@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レッスンノート</title>
+<meta name="apple-mobile-web-app-title" content="レッスンノート">
+<meta name="application-name" content="レッスンノート">
+<meta name="theme-color" content="#F4F3F0">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<style>
+:root{--bg:#F4F3F0;--card:#fff;--ink:#17171A;--ink-2:#4B4946;--mute:#8F8B86;--line:#E7E4DF;--accent:#8C6A5D;--accent-soft:#F2E9E4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.7}
+main{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 32px) 20px 40px}
+.logo{display:block;width:96px;height:96px;border-radius:22px;margin:0 auto 14px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+h1{font-size:22px;font-weight:600;text-align:center;margin:0 0 4px;letter-spacing:.04em}
+.lead{text-align:center;color:var(--ink-2);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 8px}
+ol{margin:0;padding-left:1.4em}
+li{margin:6px 0}
+b{color:var(--accent)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.warn{background:var(--accent-soft);border-color:transparent}
+.mute{color:var(--mute);font-size:13px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-192.png" alt="" width="96" height="96">
+  <h1>レッスンノート</h1>
+
+  <div id="guide" hidden>
+    <p class="lead">ホーム画面に追加すると、<br>このロゴからすぐ開けます。</p>
+    <div class="card warn" id="inapp" hidden>LINE などのアプリの中で開いています。右上のメニューから<b>「Safariで開く」</b>（Androidは<b>「ブラウザで開く」</b>）を選んでから、下の手順に進んでください。</div>
+    <div class="card" id="iphone" hidden>
+      <h2>iPhone の場合</h2>
+      <ol>
+        <li>画面下の <b>共有ボタン</b>（□に↑のマーク）を押す</li>
+        <li><b>「ホーム画面に追加」</b>を選ぶ（見つからなければ下へスクロール）</li>
+        <li>右上の<b>「追加」</b>を押す</li>
+      </ol>
+    </div>
+    <div class="card" id="android" hidden>
+      <h2>Android の場合</h2>
+      <ol>
+        <li>右上の <b>︙</b> を押す</li>
+        <li><b>「ホーム画面に追加」</b>を選ぶ</li>
+        <li><b>「追加」</b>を押す</li>
+      </ol>
+    </div>
+    <a class="btn" id="openLink" href="#">今はこのまま開く</a>
+  </div>
+
+  <div id="going" hidden>
+    <p class="lead">開いています…</p>
+    <a class="btn" id="goLink" href="#">開かないときはこちら</a>
+  </div>
+
+  <div id="bad" hidden>
+    <div class="card warn">このURLは正しくありません。管理者から届いたURLを、もう一度開いてください。</div>
+  </div>
+  <noscript><p class="mute">このページを使うには、JavaScript をオンにしてください。</p></noscript>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
